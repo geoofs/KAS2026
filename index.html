@@ -213,7 +213,7 @@ body {
 }
 
 .profile-info h2 {
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   font-size: 18px;
   color: #3f342c;
   white-space: nowrap;
@@ -221,21 +221,26 @@ body {
   text-overflow: ellipsis;
 }
 
-.profile-info .divisi-name {
-  margin: 0 0 6px;
-  font-size: 12px;
-  color: #66574d;
-}
+/* =========================
+   NAMA DIVISI
+   ========================= */
 
-.active-badge {
+.profile-info .divisi-name {
   display: inline-block;
+  margin: 0;
   padding: 5px 9px;
   border-radius: 20px;
   background: #fff5dc;
   color: #bd8622;
   font-size: 10px;
   font-weight: 600;
+  line-height: 1.25;
+  max-width: 100%;
 }
+
+/* =========================
+   STATUS
+   ========================= */
 
 .status-area {
   text-align: right;
@@ -444,11 +449,12 @@ body {
   display: block;
 }
 
-/* JUDUL REKAPITULASI - RATA KIRI */
+/* JUDUL REKAPITULASI */
 .recap-title {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  gap: 8px;
   font-size: 12px;
   font-weight: 700;
   color: #463a32;
@@ -457,7 +463,46 @@ body {
   text-align: left;
 }
 
-/* DATA REKAP DI BAWAH JUDUL */
+/* BUlet MERAH MENYALA */
+.recap-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 50%;
+  background: #ff3030;
+  box-shadow:
+    0 0 4px #ff3030,
+    0 0 8px rgba(255, 48, 48, .85),
+    0 0 13px rgba(255, 48, 48, .55);
+  animation: glowingRed 1.5s infinite ease-in-out;
+}
+
+/* ANIMASI GLOW */
+@keyframes glowingRed {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow:
+      0 0 4px #ff3030,
+      0 0 8px rgba(255, 48, 48, .85),
+      0 0 13px rgba(255, 48, 48, .55);
+  }
+
+  50% {
+    opacity: .75;
+    transform: scale(.85);
+    box-shadow:
+      0 0 3px #ff3030,
+      0 0 5px rgba(255, 48, 48, .65),
+      0 0 8px rgba(255, 48, 48, .35);
+  }
+
+}
+
+/* DATA REKAP */
 .recap-items {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -591,6 +636,11 @@ body {
 
   .profile-info h2 {
     font-size: 15px;
+  }
+
+  .profile-info .divisi-name {
+    font-size: 9px;
+    padding: 5px 8px;
   }
 
   .summary-value {
@@ -1803,13 +1853,12 @@ document.getElementById(
                   ${nama}
                 </h2>
 
+                <!-- ANGGOTA AKTIF DIHAPUS.
+                     DESAIN BADGE DIPAKAI UNTUK DIVISI -->
+
                 <p class="divisi-name">
                   ${divisi}
                 </p>
-
-                <span class="active-badge">
-                  Anggota Aktif
-                </span>
 
               </div>
 
@@ -1825,7 +1874,7 @@ document.getElementById(
               </div>
 
               <div class="status-label">
-                Status Saat Ini
+                Status Pembayaran Saat Ini
               </div>
 
             </div>
