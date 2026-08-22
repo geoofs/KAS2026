@@ -36,10 +36,14 @@ body {
 .header {
   display: flex;
   align-items: flex-start;
+  justify-content: center;
   margin-bottom: 22px;
+  text-align: center;
 }
 
-/* TOMBOL < DIHAPUS */
+.header-text {
+  width: 100%;
+}
 
 .header-text h1 {
   margin: 0;
@@ -429,39 +433,37 @@ body {
 }
 
 /* =========================
-   RECAP - SUDAH DIRAPIHKAN
+   REKAPITULASI
    ========================= */
 
 .recap {
   margin-top: 10px;
   border-radius: 13px;
   background: #fff8e9;
-  padding: 13px 12px;
-  display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
-  align-items: center;
-  gap: 8px;
+  padding: 14px 12px 13px;
+  display: block;
 }
 
+/* JUDUL REKAPITULASI - RATA KIRI */
 .recap-title {
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: flex-start;
   font-size: 12px;
   font-weight: 700;
   color: #463a32;
+  padding: 0 5px 10px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.95);
+  text-align: left;
 }
 
-.recap-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #fff0c7;
-  color: #e9a52a;
-  display: flex;
+/* DATA REKAP DI BAWAH JUDUL */
+.recap-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  gap: 8px;
+  padding-top: 11px;
 }
 
 .recap-item {
@@ -605,20 +607,16 @@ body {
     text-align: center;
   }
 
-  .recap {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  .recap-items {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
   }
 
-  .recap-title {
-    justify-content: center;
+  .recap-item .value {
+    font-size: 11px;
   }
 
 }
-
-/* =========================
-   MOBILE KECIL
-   ========================= */
 
 @media (max-width: 350px) {
 
@@ -639,6 +637,15 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .recap-items {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .recap-item {
+    padding: 4px 0;
+  }
+
 }
 
 </style>
@@ -654,8 +661,15 @@ body {
   <div class="header">
 
     <div class="header-text">
-      <h1>Status Pembayaran Kas</h1>
-      <p>Monitor pembayaran kas per periode</p>
+
+      <h1>
+        Status Pembayaran Kas
+      </h1>
+
+      <p>
+        Monitor pembayaran kas per periode
+      </p>
+
     </div>
 
   </div>
@@ -743,7 +757,7 @@ body {
 
 
   <div class="watermark">
-    © KABIRO KEUANGAN HMTGM 2025
+    © BIRO KEUANGAN HMTGM 2026
   </div>
 
 </div>
@@ -1222,7 +1236,10 @@ function hitungDenda(
   );
 
   penaltyStart.setHours(
-    0, 0, 0, 0
+    0,
+    0,
+    0,
+    0
   );
 
   if (
@@ -1288,7 +1305,10 @@ function getStatusDisplay(
     new Date();
 
   today.setHours(
-    0, 0, 0, 0
+    0,
+    0,
+    0,
+    0
   );
 
   if (
@@ -1640,12 +1660,6 @@ document.getElementById(
           denda;
 
 
-        /*
-          TUNGGAKAN:
-          nominal kas + denda
-          hanya untuk yang belum lunas
-        */
-
         if (
           !isLunas(status)
         ) {
@@ -1667,17 +1681,6 @@ document.getElementById(
 
         }
 
-
-        /*
-          PERUBAHAN UTAMA:
-
-          LUNAS:
-          Total Tunggakan = -
-
-          BELUM LUNAS:
-          Total Tunggakan =
-          Rp5.000 + denda
-        */
 
         let totalRowText = "-";
 
@@ -1710,11 +1713,13 @@ document.getElementById(
             </td>
 
             <td>
+
               <span
                 class="status-pill ${statusDisplay.className}"
               >
                 ${statusDisplay.text}
               </span>
+
             </td>
 
             <td class="money">
@@ -1820,7 +1825,7 @@ document.getElementById(
               </div>
 
               <div class="status-label">
-                Status Pembayaran Saat Ini
+                Status Saat Ini
               </div>
 
             </div>
@@ -1835,9 +1840,7 @@ document.getElementById(
             <div class="summary-box">
 
               <div class="summary-head">
-
                 Total Denda
-
               </div>
 
               <div class="summary-value">
@@ -1852,9 +1855,7 @@ document.getElementById(
             <div class="summary-box">
 
               <div class="summary-head">
-
                 Total Tunggakan
-
               </div>
 
               <div class="summary-value">
@@ -1941,58 +1942,56 @@ document.getElementById(
           <div class="recap">
 
             <div class="recap-title">
-
-              <div class="recap-icon">
-                ▥
-              </div>
-
               <span>
                 Rekapitulasi
               </span>
-
             </div>
 
 
-            <div class="recap-item">
+            <div class="recap-items">
 
-              <div class="value">
-                ${rupiah(
-                  totalWajib
-                )}
+              <div class="recap-item">
+
+                <div class="value">
+                  ${rupiah(
+                    totalWajib
+                  )}
+                </div>
+
+                <div class="label">
+                  Total Wajib
+                </div>
+
               </div>
 
-              <div class="label">
-                Total Wajib
+
+              <div class="recap-item red">
+
+                <div class="value">
+                  ${rupiah(
+                    totalDenda
+                  )}
+                </div>
+
+                <div class="label">
+                  Total Denda
+                </div>
+
               </div>
 
-            </div>
 
+              <div class="recap-item red">
 
-            <div class="recap-item red">
+                <div class="value">
+                  ${rupiah(
+                    totalTunggakan
+                  )}
+                </div>
 
-              <div class="value">
-                ${rupiah(
-                  totalDenda
-                )}
-              </div>
+                <div class="label">
+                  Total Tunggakan
+                </div>
 
-              <div class="label">
-                Total Denda
-              </div>
-
-            </div>
-
-
-            <div class="recap-item red">
-
-              <div class="value">
-                ${rupiah(
-                  totalTunggakan
-                )}
-              </div>
-
-              <div class="label">
-                Total Tunggakan
               </div>
 
             </div>
