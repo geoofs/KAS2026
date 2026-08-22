@@ -1,202 +1,2099 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Status Pembayaran Kas - Pengurus HMTGM</title>
-  <style>
-    body {
-      font-family: 'Times New Roman', serif;
-      padding: 20px;
-      background-color: #f9f9f9;
-      margin: auto;
-      max-width: 480px;
-    }
-    .container {
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    h1 {
-      font-size: 18px;
-      text-align: center;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-    label {
-      display: block;
-      margin-top: 15px;
-      font-weight: bold;
-    }
-    select, button {
-      display: block;
-      font-size: 14px;
-      width: 100%;
-      padding: 6px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
-    }
-    button {
-      margin-top: 20px;
-      background-color: #d9534f;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #c9302c;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      font-size: 13px;
-    }
-    th, td {
-      border: 1px solid #999;
-      padding: 6px;
-      text-align: center;
-    }
-    th {
-      background-color: #eee;
-    }
-    .watermark {
-      margin-top: 20px;
-      text-align: center;
-    }
-    .watermark span {
-      display: inline-block;
-      font-size: 9px;
-      font-family: 'Times New Roman', serif;
-      content: "© KABIRO KEUANGAN HMTGM 2025";
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Status Pembayaran Kas - Pengurus HMTGM</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f8f2e8;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #3f332b;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 22px 16px 35px;
+  position: relative;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.back {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5a4638;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header-text p {
+  margin: 5px 0 0;
+  color: #8a7b70;
+  font-size: 13px;
+}
+
+/* =========================
+   DECORATION
+   ========================= */
+
+.header-decoration {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 125px;
+  height: 125px;
+  background: #fce6b4;
+  border-radius: 0 0 0 100%;
+  opacity: .6;
+  z-index: -1;
+}
+
+/* =========================
+   SELECT CARD
+   ========================= */
+
+.search-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 17px;
+  box-shadow: 0 4px 18px rgba(96, 70, 40, .08);
+  margin-bottom: 14px;
+}
+
+.field {
+  margin-bottom: 13px;
+}
+
+.field:last-of-type {
+  margin-bottom: 0;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 7px 3px;
+  color: #514238;
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #e6a52d;
+  pointer-events: none;
+}
+
+.select-wrapper select {
+  width: 100%;
+  height: 49px;
+  padding: 0 40px 0 43px;
+  border: 1px solid #eee5dc;
+  border-radius: 12px;
+  background: #fffdfb;
+  color: #4b4039;
+  font-size: 14px;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select-wrapper select:focus {
+  border-color: #f2b544;
+  box-shadow: 0 0 0 3px rgba(242,181,68,.12);
+}
+
+.arrow {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #806f61;
+  pointer-events: none;
+}
+
+.check-btn {
+  width: 100%;
+  height: 50px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #ffc557, #f49b18);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(241,158,32,.2);
+  transition: .2s;
+}
+
+.check-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 15px rgba(241,158,32,.25);
+}
+
+.check-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   PROFILE CARD
+   ========================= */
+
+.profile-card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 4px 18px rgba(96,70,40,.08);
+  margin-bottom: 14px;
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd06b, #f3a32b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 21px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  min-width: 0;
+}
+
+.profile-info h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: #3f342c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-info .divisi-name {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #66574d;
+}
+
+.active-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #fff5dc;
+  color: #bd8622;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.status-area {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge.late {
+  color: #d43b3b;
+  background: #fff0f0;
+}
+
+.status-badge.safe {
+  color: #39a35b;
+  background: #ecfaef;
+}
+
+.status-label {
+  margin-top: 6px;
+  color: #8c8078;
+  font-size: 11px;
+}
+
+/* =========================
+   SUMMARY
+   ========================= */
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.summary-box {
+  border: 1px solid #f0e9e1;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.summary-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #5f5147;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.summary-icon {
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: #fff5dc;
+  color: #eca62c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.summary-value {
+  color: #d43b3b;
+  font-size: 16px;
+  font-weight: 700;
+  margin-left: 34px;
+}
+
+/* =========================
+   HISTORY CARD
+   ========================= */
+
+.history-card {
+  background: white;
+  border-radius: 18px;
+  padding: 17px 12px 12px;
+  box-shadow: 0 4px 18px rgba(96,70,40,.08);
+  overflow: hidden;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 5px 12px;
+}
+
+.history-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #463a32;
+}
+
+.period-info {
+  padding: 7px 9px;
+  background: #f7f4f1;
+  color: #756960;
+  border-radius: 8px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.history-table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.history-table th {
+  padding: 8px 5px;
+  text-align: center;
+  color: #65584e;
+  font-weight: 700;
+  border-bottom: 1px solid #eee7e0;
+}
+
+.history-table td {
+  padding: 9px 5px;
+  text-align: center;
+  border-bottom: 1px solid #f1ece7;
+  color: #5a4d44;
+}
+
+.history-table tr:last-child td {
+  border-bottom: none;
+}
+
+.date-cell {
+  white-space: nowrap;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 15px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pill.paid {
+  color: #3e9b58;
+  background: #e9f8ed;
+}
+
+.status-pill.late {
+  color: #d43b3b;
+  background: #fff0f0;
+}
+
+.status-pill.running {
+  color: #756d67;
+  background: #f1f0ee;
+}
+
+.status-pill.waiting {
+  color: #a17728;
+  background: #fff7df;
+}
+
+.money {
+  white-space: nowrap;
+}
+
+.denda-red {
+  color: #d43b3b !important;
+  font-weight: 600;
+}
+
+/* =========================
+   RECAP
+   ========================= */
+
+.recap {
+  margin-top: 8px;
+  border-radius: 12px;
+  background: #fff8e9;
+  padding: 13px 10px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  align-items: center;
+  gap: 5px;
+}
+
+.recap-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.recap-icon {
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: #fff0c7;
+  color: #e9a52a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recap-item {
+  text-align: center;
+}
+
+.recap-item .value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #53463d;
+}
+
+.recap-item .label {
+  margin-top: 3px;
+  font-size: 8px;
+  color: #95867a;
+}
+
+.recap-item.red .value {
+  color: #d43b3b;
+}
+
+/* =========================
+   INFO
+   ========================= */
+
+.info-box {
+  margin-top: 13px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fffaf0;
+  border: 1px solid #f6ebd4;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.info-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f2b33d;
+  color: white;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-text {
+  color: #75675d;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================
+   LOADING / ERROR
+   ========================= */
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #8b7d72;
+  font-size: 12px;
+}
+
+.error {
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #fff0f0;
+  color: #c43737;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================
+   EMPTY
+   ========================= */
+
+.empty {
+  background: white;
+  border-radius: 18px;
+  padding: 25px 15px;
+  text-align: center;
+  color: #8b7d72;
+  font-size: 12px;
+}
+
+/* =========================
+   WATERMARK
+   ========================= */
+
+.watermark {
+  text-align: center;
+  margin-top: 20px;
+  color: #a99b90;
+  font-size: 9px;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 380px) {
+
+  .app {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .header-text h1 {
+    font-size: 21px;
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+  }
+
+  .profile-info h2 {
+    font-size: 15px;
+  }
+
+  .summary-value {
+    font-size: 14px;
+  }
+
+  .history-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+</style>
 </head>
+
+
 <body>
-  <div class="container">
-    <h1>Status Pembayaran Kas<br>Pengurus HMTGM</h1>
 
-    <label for="divisi">DIVISI</label>
-    <select id="divisi">
-      <option value="">-- Pilih Divisi --</option>
-    </select>
+<div class="app">
 
-    <label for="nama">NAMA</label>
-    <select id="nama">
-      <option value="">-- Pilih Nama --</option>
-    </select>
+  <div class="header-decoration"></div>
 
-    <button id="cekBtn">CEK STATUS KAS</button>
+  <!-- HEADER -->
+  <div class="header">
 
-    <div id="output"></div>
-    <div class="watermark">
-      <span>© KABIRO KEUANGAN HMTGM 2025</span>
+    <div class="back">
+      ‹
     </div>
+
+    <div class="header-text">
+      <h1>Status Pembayaran Kas</h1>
+      <p>Monitor pembayaran kas per periode</p>
+    </div>
+
   </div>
 
-  <script>
-    const divisiMap = {
-      "KETUA DAN WAKIL KETUA": ["Afindra Yosha Dwiky Putra", "Zhafira Nur Ikhsani"],
-      "SEKRETARIS UMUM": ["Izza Anggitha Aryanawa"],
-      "BIRO KESEKRETARIATAN": ["Frista Nirmala Sari", "Linda Putri Nur Widyaningrum", "Ayudhita Agni Pratama", "Fatimah Az-Zahra", "Dini Yahya Soelistyowati", "Zaahiyah Reziana Pratama"],
-      "BIRO KEUANGAN": ["Leoni Fransiska", "Jessica Tsuleits Darojat", "Lina Aprilia Dewi", "Dian Rouli Jovitasari", "Balqis Uzma Fatin", "Astrid Sihite", "Nyoman Vito Fahreza"],
-      "ADVOKASI": ["Naufal Adhi Riswanto", "Aldric Ghani Ardianto", "Mohammad Farel Dafailham", "Alfina Fatimah Azzahrah", "Lucky Arsya Nugraha", "Febrian Putra Pratama", "Rajwa Silma Faradiba", "Muhammad Naufa Putra Setyawan", "Muhammad Hakim Reksya Islami"],
-      "EKSTERNAL": ["Reyhan Alan Ray", "Raihan Abiyu Rachman", "Ridha Syafaat Islami", "Muhamad Fazri Akbar", "Dzakwan Athala", "Nu Man Abel Gaudi", "Andre Dwi Pangestu", "Kirani Awalrajni", "Azarine Brina Khadijah Harietta", "Muhammad Izyandra Akhtar"],
-      "EKONOMI": ["Rosalina Anggun Kusuma", "Nabeel Aufal", "Syahla Putri Nur Alimah", "Fera Ayu Ning Tyas", "Athiatu Khooliqinal Khilwa", "Dimas Aditya", "Raditya Fauzi Ghani", "Muhammad Faris Andisa Putra"],
-      "LINGKUNGAN SOSIAL DAN MASYARAKAT": ["Fahru Handian Suyuti", "Belvana Amorita Azzah", "Adelia Regina Natha", "Muhammad Rifqi Aunnurahman", "Saras Aprilia", "Maulana Abid Dwijaputra", "Abel Valentino Situmorang", "Adnan Arif Fadhilah"],
-      "MEDIA DAN INFORMASI": ["Fadhilla Rizqya Nurnafisah", "Dimas Kusuma Ramadhani", "Rafli Achmad Syaputra", "Herlina Sahrah Khairunisa", "Gianka Laudy Farel", "Naomi Welas Asih Sitohang", "Ardelia Rafilah Basya", "Syahla Kamila Wahyudanti"],
-      "MINAT DAN BAKAT": ["Muhammad Zia-Addin Fahmie", "Jona Andrian Sihombing", "Nabiil Ramadhan Wicaksono", "Arum Tri Astuti", "Ahmad Miqdad Addarquthni", "Chintya Nurul Wardani", "Raka Maghita Baskoro", "Kresna Paksi Lare Panjawi", "Deca Mahesa Aditama", "Fathana Aadama Muhammad"],
-      "PENELITIAN DAN PENGEMBANGAN": ["Muhammad Yunus", "Imelda Agma Saputri", "Naufal Abyan Kanhaya", "Saskirana Belva Jauzadini", "Nasywa Khoiri Meila Rosyid", "Imron Nurosyidin", "Rea Hasna Muna Anisah"],
-      "PENGEMBANGAN SUMBER DAYA MAHASISWA": ["Firda Auliya Rahma", "Dewi Tyas Utami", "Muhammad Ragil Aflaha Farihin", "Bagas Andwika Putra", "Laila Nur Auliani", "Ariq Habibie Nugraha Hulu", "Oktoriaya Hayuning Bedhaya", "Muhammad Ai Alfarel", "Aisyah Akhmad Gusviraini"]
-    };
 
-    const divisiSel = document.getElementById("divisi");
-    const namaSel = document.getElementById("nama");
-    const outputDiv = document.getElementById("output");
+  <!-- PILIH DIVISI DAN NAMA -->
+  <div class="search-card">
 
-    Object.keys(divisiMap).forEach(div => {
-      let opt = document.createElement("option");
-      opt.value = div;
-      opt.textContent = div;
-      divisiSel.appendChild(opt);
+    <div class="field">
+
+      <label for="divisi">
+        Pilih Divisi
+      </label>
+
+      <div class="select-wrapper">
+
+        <div class="select-icon">
+          ♙
+        </div>
+
+        <select id="divisi">
+
+          <option value="">
+            -- Pilih Divisi --
+          </option>
+
+        </select>
+
+        <div class="arrow">
+          ˅
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="field">
+
+      <label for="nama">
+        Pilih Nama
+      </label>
+
+      <div class="select-wrapper">
+
+        <div class="select-icon">
+          ♙
+        </div>
+
+        <select id="nama">
+
+          <option value="">
+            -- Pilih Nama --
+          </option>
+
+        </select>
+
+        <div class="arrow">
+          ˅
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <button
+      class="check-btn"
+      id="cekBtn"
+    >
+      Lihat Status
+    </button>
+
+  </div>
+
+
+  <!-- HASIL -->
+  <div id="output">
+
+    <div class="empty">
+      Pilih divisi dan nama untuk melihat status pembayaran kas.
+    </div>
+
+  </div>
+
+
+  <div class="watermark">
+    © KABIRO KEUANGAN HMTGM 2025
+  </div>
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   GOOGLE SPREADSHEET
+   ============================================================ */
+
+const SHEET_ID =
+  "18MmfHFe9P9KvhYb-kkbjRBtyMYT68x-7";
+
+const SHEET_GID =
+  "902668807";
+
+const SHEET_URL =
+  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=out:json`;
+
+
+/* ============================================================
+   NOMINAL KAS
+   ============================================================ */
+
+const NOMINAL_KAS = 5000;
+
+const DENDA_PER_HARI = 500;
+
+
+/* ============================================================
+   DATA DIVISI
+   ============================================================ */
+
+const divisiMap = {
+
+  "KETUA DAN WAKIL KETUA": [
+    "Afindra Yosha Dwiky Putra",
+    "Zhafira Nur Ikhsani"
+  ],
+
+  "SEKRETARIS UMUM": [
+    "Izza Anggitha Aryanawa"
+  ],
+
+  "BIRO KESEKRETARIATAN": [
+    "Frista Nirmala Sari",
+    "Linda Putri Nur Widyaningrum",
+    "Ayudhita Agni Pratama",
+    "Fatimah Az-Zahra",
+    "Dini Yahya Soelistyowati",
+    "Zaahiyah Reziana Pratama"
+  ],
+
+  "BIRO KEUANGAN": [
+    "Leoni Fransiska",
+    "Jessica Tsuleits Darojat",
+    "Lina Aprilia Dewi",
+    "Dian Rouli Jovitasari",
+    "Balqis Uzma Fatin",
+    "Astrid Sihite",
+    "Nyoman Vito Fahreza"
+  ],
+
+  "ADVOKASI": [
+    "Naufal Adhi Riswanto",
+    "Aldric Ghani Ardianto",
+    "Mohammad Farel Dafailham",
+    "Alfina Fatimah Azzahrah",
+    "Lucky Arsya Nugraha",
+    "Febrian Putra Pratama",
+    "Rajwa Silma Faradiba",
+    "Muhammad Naufa Putra Setyawan",
+    "Muhammad Hakim Reksya Islami"
+  ],
+
+  "EKSTERNAL": [
+    "Reyhan Alan Ray",
+    "Raihan Abiyu Rachman",
+    "Ridha Syafaat Islami",
+    "Muhamad Fazri Akbar",
+    "Dzakwan Athala",
+    "Nu Man Abel Gaudi",
+    "Andre Dwi Pangestu",
+    "Kirani Awalrajni",
+    "Azarine Brina Khadijah Harietta",
+    "Muhammad Izyandra Akhtar"
+  ],
+
+  "EKONOMI": [
+    "Rosalina Anggun Kusuma",
+    "Nabeel Aufal",
+    "Syahla Putri Nur Alimah",
+    "Fera Ayu Ning Tyas",
+    "Athiatu Khooliqinal Khilwa",
+    "Dimas Aditya",
+    "Raditya Fauzi Ghani",
+    "Muhammad Faris Andisa Putra"
+  ],
+
+  "LINGKUNGAN SOSIAL DAN MASYARAKAT": [
+    "Fahru Handian Suyuti",
+    "Belvana Amorita Azzah",
+    "Adelia Regina Natha",
+    "Muhammad Rifqi Aunnurahman",
+    "Saras Aprilia",
+    "Maulana Abid Dwijaputra",
+    "Abel Valentino Situmorang",
+    "Adnan Arif Fadhilah"
+  ],
+
+  "MEDIA DAN INFORMASI": [
+    "Fadhilla Rizqya Nurnafisah",
+    "Dimas Kusuma Ramadhani",
+    "Rafli Achmad Syaputra",
+    "Herlina Sahrah Khairunisa",
+    "Gianka Laudy Farel",
+    "Naomi Welas Asih Sitohang",
+    "Ardelia Rafilah Basya",
+    "Syahla Kamila Wahyudanti"
+  ],
+
+  "MINAT DAN BAKAT": [
+    "Muhammad Zia-Addin Fahmie",
+    "Jona Andrian Sihombing",
+    "Nabiil Ramadhan Wicaksono",
+    "Arum Tri Astuti",
+    "Ahmad Miqdad Addarquthni",
+    "Chintya Nurul Wardani",
+    "Raka Maghita Baskoro",
+    "Kresna Paksi Lare Panjawi",
+    "Deca Mahesa Aditama",
+    "Fathana Aadama Muhammad"
+  ],
+
+  "PENELITIAN DAN PENGEMBANGAN": [
+    "Muhammad Yunus",
+    "Imelda Agma Saputri",
+    "Naufal Abyan Kanhaya",
+    "Saskirana Belva Jauzadini",
+    "Nasywa Khoiri Meila Rosyid",
+    "Imron Nurosyidin",
+    "Rea Hasna Muna Anisah"
+  ],
+
+  "PENGEMBANGAN SUMBER DAYA MAHASISWA": [
+    "Firda Auliya Rahma",
+    "Dewi Tyas Utami",
+    "Muhammad Ragil Aflaha Farihin",
+    "Bagas Andwika Putra",
+    "Laila Nur Auliani",
+    "Ariq Habibie Nugraha Hulu",
+    "Oktoriaya Hayuning Bedhaya",
+    "Muhammad Ai Alfarel",
+    "Aisyah Akhmad Gusviraini"
+  ]
+
+};
+
+
+/* ============================================================
+   ELEMENT
+   ============================================================ */
+
+const divisiSel =
+  document.getElementById("divisi");
+
+const namaSel =
+  document.getElementById("nama");
+
+const outputDiv =
+  document.getElementById("output");
+
+
+/* ============================================================
+   DROPDOWN DIVISI
+   ============================================================ */
+
+Object.keys(divisiMap).forEach(divisi => {
+
+  const option =
+    document.createElement("option");
+
+  option.value = divisi;
+  option.textContent = divisi;
+
+  divisiSel.appendChild(option);
+
+});
+
+
+/* ============================================================
+   DROPDOWN NAMA
+   ============================================================ */
+
+divisiSel.addEventListener(
+  "change",
+  function() {
+
+    const divisi =
+      this.value;
+
+    namaSel.innerHTML =
+      `<option value="">
+        -- Pilih Nama --
+      </option>`;
+
+    if (!divisiMap[divisi]) {
+      return;
+    }
+
+    divisiMap[divisi].forEach(nama => {
+
+      const option =
+        document.createElement("option");
+
+      option.value = nama;
+      option.textContent = nama;
+
+      namaSel.appendChild(option);
+
     });
 
-    divisiSel.onchange = () => {
-      const divisi = divisiSel.value;
-      namaSel.innerHTML = '<option value="">-- Pilih Nama --</option>';
-      if (divisiMap[divisi]) {
-        divisiMap[divisi].forEach(nama => {
-          let opt = document.createElement("option");
-          opt.value = nama;
-          opt.textContent = nama;
-          namaSel.appendChild(opt);
-        });
-      }
+  }
+);
+
+
+/* ============================================================
+   NORMALISASI NAMA
+   ============================================================ */
+
+function normalizeName(nama) {
+
+  return String(nama || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+}
+
+
+/* ============================================================
+   FORMAT RUPIAH
+   ============================================================ */
+
+function rupiah(value) {
+
+  return "Rp" +
+    Number(value || 0)
+      .toLocaleString("id-ID");
+
+}
+
+
+/* ============================================================
+   INISIAL NAMA
+   ============================================================ */
+
+function getInitials(nama) {
+
+  const parts =
+    String(nama)
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+
+  if (parts.length === 1) {
+
+    return parts[0]
+      .substring(0, 2)
+      .toUpperCase();
+
+  }
+
+  return (
+    parts[0][0] +
+    parts[parts.length - 1][0]
+  ).toUpperCase();
+
+}
+
+
+/* ============================================================
+   PARSE GOOGLE RESPONSE
+   ============================================================ */
+
+function parseGoogleResponse(text) {
+
+  const start =
+    text.indexOf("{");
+
+  const end =
+    text.lastIndexOf("}");
+
+  if (
+    start === -1 ||
+    end === -1
+  ) {
+
+    throw new Error(
+      "Respons Google Sheets tidak valid."
+    );
+
+  }
+
+  return JSON.parse(
+    text.substring(
+      start,
+      end + 1
+    )
+  );
+
+}
+
+
+/* ============================================================
+   STATUS
+   ============================================================ */
+
+function isLunas(status) {
+
+  const value =
+    String(status || "")
+      .trim();
+
+  return (
+    value === "✔️" ||
+    value === "✔" ||
+    value === "✓"
+  );
+
+}
+
+
+function isTunggak(status) {
+
+  return String(status || "")
+    .trim() === "❌";
+
+}
+
+
+/* ============================================================
+   PARSE PERIODE
+   ============================================================ */
+
+function parsePeriode(text) {
+
+  if (!text) {
+    return null;
+  }
+
+  const match =
+    String(text).match(
+      /(\d{1,2})\s*[\/\-]\s*(\d{1,2})\s*[\/\-]\s*(\d{2,4})\s*[–—-]\s*(\d{1,2})\s*[\/\-]\s*(\d{1,2})\s*[\/\-]\s*(\d{2,4})/
+    );
+
+  if (!match) {
+    return null;
+  }
+
+  let startYear =
+    parseInt(match[3], 10);
+
+  let endYear =
+    parseInt(match[6], 10);
+
+  if (startYear < 100) {
+    startYear += 2000;
+  }
+
+  if (endYear < 100) {
+    endYear += 2000;
+  }
+
+  const startDate =
+    new Date(
+      startYear,
+      parseInt(match[2], 10) - 1,
+      parseInt(match[1], 10)
+    );
+
+  const endDate =
+    new Date(
+      endYear,
+      parseInt(match[5], 10) - 1,
+      parseInt(match[4], 10)
+    );
+
+  startDate.setHours(0, 0, 0, 0);
+  endDate.setHours(0, 0, 0, 0);
+
+  return {
+    startDate,
+    endDate
+  };
+
+}
+
+
+/* ============================================================
+   FORMAT TANGGAL
+   ============================================================ */
+
+function formatTanggal(text) {
+
+  const periode =
+    parsePeriode(text);
+
+  if (!periode) {
+    return text;
+  }
+
+  const tanggal =
+    periode.startDate;
+
+  const bulan = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "Mei",
+    "Jun",
+    "Jul",
+    "Agu",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Des"
+  ];
+
+  return (
+    String(tanggal.getDate())
+      .padStart(2, "0")
+    + " "
+    + bulan[tanggal.getMonth()]
+    + " "
+    + tanggal.getFullYear()
+  );
+
+}
+
+
+/* ============================================================
+   HITUNG DENDA
+   ============================================================ */
+
+function hitungDenda(
+  status,
+  periodeText
+) {
+
+  /*
+    Jika ✔️:
+    denda = 0
+  */
+
+  if (isLunas(status)) {
+    return 0;
+  }
+
+  const periode =
+    parsePeriode(periodeText);
+
+  if (!periode) {
+    return 0;
+  }
+
+  const today =
+    new Date();
+
+  today.setHours(
+    0, 0, 0, 0
+  );
+
+  /*
+    Denda dimulai sehari setelah
+    akhir periode.
+
+    Contoh:
+    29/06/2026 - 12/07/2026
+
+    13/07/2026 = Rp500
+    14/07/2026 = Rp1.000
+    15/07/2026 = Rp1.500
+  */
+
+  const penaltyStart =
+    new Date(
+      periode.endDate
+    );
+
+  penaltyStart.setDate(
+    penaltyStart.getDate() + 1
+  );
+
+  penaltyStart.setHours(
+    0, 0, 0, 0
+  );
+
+  if (
+    today < penaltyStart
+  ) {
+
+    return 0;
+
+  }
+
+  const diffMs =
+    today -
+    penaltyStart;
+
+  const overdueDays =
+    Math.floor(
+      diffMs /
+      (
+        1000 *
+        60 *
+        60 *
+        24
+      )
+    ) + 1;
+
+  return (
+    overdueDays *
+    DENDA_PER_HARI
+  );
+
+}
+
+
+/* ============================================================
+   STATUS TAMPILAN
+   ============================================================ */
+
+function getStatusDisplay(
+  status,
+  periodeText
+) {
+
+  if (isLunas(status)) {
+
+    return {
+      text: "Lunas",
+      className: "paid"
     };
 
-    document.getElementById("cekBtn").onclick = async () => {
-      const nama = namaSel.value;
-      if (!nama) {
-        outputDiv.innerHTML = '<p>Silakan pilih nama terlebih dahulu.</p>';
-        return;
+  }
+
+  const periode =
+    parsePeriode(periodeText);
+
+  if (!periode) {
+
+    return {
+      text: "Berjalan",
+      className: "running"
+    };
+
+  }
+
+  const today =
+    new Date();
+
+  today.setHours(
+    0, 0, 0, 0
+  );
+
+  if (
+    today <= periode.endDate
+  ) {
+
+    return {
+      text: "Berjalan",
+      className: "running"
+    };
+
+  }
+
+  return {
+    text: "Terlambat",
+    className: "late"
+  };
+
+}
+
+
+/* ============================================================
+   CEK STATUS
+   ============================================================ */
+
+document.getElementById(
+  "cekBtn"
+).addEventListener(
+  "click",
+  async function() {
+
+    const nama =
+      namaSel.value;
+
+    const divisi =
+      divisiSel.value;
+
+
+    if (!divisi) {
+
+      outputDiv.innerHTML = `
+        <div class="error">
+          Silakan pilih divisi terlebih dahulu.
+        </div>
+      `;
+
+      return;
+
+    }
+
+
+    if (!nama) {
+
+      outputDiv.innerHTML = `
+        <div class="error">
+          Silakan pilih nama terlebih dahulu.
+        </div>
+      `;
+
+      return;
+
+    }
+
+
+    outputDiv.innerHTML = `
+      <div class="loading">
+        Memuat data dari spreadsheet...
+      </div>
+    `;
+
+
+    try {
+
+      /* =========================
+         FETCH SPREADSHEET
+         ========================= */
+
+      const response =
+        await fetch(
+          SHEET_URL
+        );
+
+
+      if (!response.ok) {
+
+        throw new Error(
+          "HTTP " +
+          response.status
+        );
+
       }
 
-      outputDiv.innerHTML = '<p>Memuat data...</p>';
 
-      const sheetId = '18MmfHFe9P9KvhYb-kkbjRBtyMYT68x-7';
-      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?gid=${gid}&tqx=out:json`;
+      const text =
+        await response.text();
 
-      try {
-        const response = await fetch(url);
-        const text = await response.text();
-        const json = JSON.parse(text.substring(47).slice(0, -2));
 
-        const rows = json.table.rows;
-        const periodeLabels = rows[1].c.map(cell => cell ? cell.v : "");
-        const nameRowIndex = rows.findIndex(row => row.c.some(cell => cell && cell.v && cell.v.toString().trim() === nama.trim()));
-        const dataRow = rows[nameRowIndex];
+      const json =
+        parseGoogleResponse(
+          text
+        );
 
-        let html = '<table><tr><th>Periode</th><th>Status</th><th>Denda (Rp)</th></tr>';
-        const today = new Date();
 
-        for (let i = 2; i < periodeLabels.length; i++) {
-          const status = dataRow?.c[i]?.v || "-";
-          const periodeText = periodeLabels[i] || "";
-          let denda = "-";
+      if (
+        !json.table ||
+        !json.table.rows
+      ) {
 
-          const match = periodeText.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})\s*[–—-]\s*(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+        throw new Error(
+          "Data spreadsheet tidak ditemukan."
+        );
 
-          if (match) {
-            const endDay = parseInt(match[4]);
-            const endMonth = parseInt(match[5]) - 1;
-            const endYear = parseInt(match[6].length === 2 ? '20' + match[6] : match[6]);
-            const penaltyStartDate = new Date(endYear, endMonth, endDay + 1);
+      }
 
-            const diffMs = today - penaltyStartDate;
-            const overdueDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1;
 
-            if (status === '❌') {
-              denda = overdueDays > 0 ? overdueDays * 500 : 0;
-            } else if (status === '✔️') {
-              denda = 0;
-            } else {
-              denda = overdueDays > 0 ? overdueDays * 500 : 0;
-            }
+      const rows =
+        json.table.rows;
+
+
+      if (
+        rows.length === 0
+      ) {
+
+        throw new Error(
+          "Spreadsheet kosong."
+        );
+
+      }
+
+
+      /* =========================
+         CARI NAMA
+         ========================= */
+
+      const targetName =
+        normalizeName(nama);
+
+      let nameRowIndex =
+        -1;
+
+
+      for (
+        let r = 0;
+        r < rows.length;
+        r++
+      ) {
+
+        const cells =
+          rows[r].c || [];
+
+
+        for (
+          let c = 0;
+          c < cells.length;
+          c++
+        ) {
+
+          const value =
+            cells[c]?.v;
+
+
+          if (
+            value !== null &&
+            value !== undefined &&
+            normalizeName(value) ===
+            targetName
+          ) {
+
+            nameRowIndex =
+              r;
+
+            break;
+
           }
 
-          html += `<tr><td>${periodeText}</td><td>${status}</td><td>${denda}</td></tr>`;
         }
 
-        html += '</table>';
-        outputDiv.innerHTML = html;
 
-      } catch (err) {
-        console.error(err);
-        outputDiv.innerHTML = '<p>Gagal memuat data. Pastikan spreadsheet dapat diakses publik.</p>';
+        if (
+          nameRowIndex !== -1
+        ) {
+
+          break;
+
+        }
+
       }
-    };
-  </script>
+
+
+      if (
+        nameRowIndex === -1
+      ) {
+
+        outputDiv.innerHTML = `
+          <div class="error">
+            Nama <b>${nama}</b>
+            tidak ditemukan di spreadsheet.
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      const dataRow =
+        rows[nameRowIndex];
+
+
+      /* =========================
+         CARI BARIS PERIODE
+         ========================= */
+
+      let periodeRow =
+        null;
+
+
+      for (
+        let r = 0;
+        r < Math.min(
+          rows.length,
+          6
+        );
+        r++
+      ) {
+
+        const values =
+          (rows[r].c || [])
+            .map(
+              cell =>
+                cell?.v || ""
+            )
+            .join(" ");
+
+
+        if (
+          /periode/i.test(values)
+        ) {
+
+          periodeRow =
+            rows[r];
+
+          break;
+
+        }
+
+      }
+
+
+      if (!periodeRow) {
+
+        periodeRow =
+          rows[1];
+
+      }
+
+
+      if (!periodeRow) {
+
+        throw new Error(
+          "Baris periode tidak ditemukan."
+        );
+
+      }
+
+
+      const periodeCells =
+        periodeRow.c || [];
+
+
+      /* =========================
+         DATA HASIL
+         ========================= */
+
+      let totalDenda = 0;
+
+      let totalTunggakan = 0;
+
+      let totalWajib = 0;
+
+      let totalLunas = 0;
+
+      let jumlahTunggak = 0;
+
+      let jumlahPeriode = 0;
+
+
+      let tableRows = "";
+
+
+      for (
+        let i = 0;
+        i < periodeCells.length;
+        i++
+      ) {
+
+        const periodeText =
+          periodeCells[i]?.v
+            ? String(
+                periodeCells[i].v
+              ).trim()
+            : "";
+
+
+        const periode =
+          parsePeriode(
+            periodeText
+          );
+
+
+        if (!periode) {
+          continue;
+        }
+
+
+        jumlahPeriode++;
+
+
+        const status =
+          dataRow?.c?.[i]?.v
+            ? String(
+                dataRow.c[i].v
+              ).trim()
+            : "-";
+
+
+        const denda =
+          hitungDenda(
+            status,
+            periodeText
+          );
+
+
+        const statusDisplay =
+          getStatusDisplay(
+            status,
+            periodeText
+          );
+
+
+        /*
+          Setiap periode wajib
+          Rp5.000
+        */
+
+        totalWajib +=
+          NOMINAL_KAS;
+
+
+        if (isLunas(status)) {
+
+          totalLunas +=
+            NOMINAL_KAS;
+
+        }
+
+
+        if (
+          isTunggak(status)
+        ) {
+
+          jumlahTunggak++;
+
+        }
+
+
+        totalDenda +=
+          denda;
+
+
+        /*
+          Tunggakan nominal:
+          kas periode yang belum lunas
+          + denda.
+        */
+
+        if (
+          !isLunas(status)
+        ) {
+
+          totalTunggakan +=
+            NOMINAL_KAS +
+            denda;
+
+        }
+
+
+        let dendaText =
+          "-";
+
+
+        if (denda > 0) {
+
+          dendaText =
+            rupiah(denda);
+
+        }
+
+
+        /*
+          Total pembayaran
+          pada baris.
+
+          Jika lunas:
+          Rp5.000
+
+          Jika belum:
+          Rp5.000 + denda
+        */
+
+        let totalRowText =
+          "-";
+
+
+        if (
+          isLunas(status)
+        ) {
+
+          totalRowText =
+            rupiah(
+              NOMINAL_KAS
+            );
+
+        }
+        else if (
+          denda > 0
+        ) {
+
+          totalRowText =
+            rupiah(
+              NOMINAL_KAS +
+              denda
+            );
+
+        }
+
+
+        tableRows += `
+
+          <tr>
+
+            <td>
+              ${i + 1}
+            </td>
+
+            <td class="date-cell">
+              ${formatTanggal(
+                periodeText
+              )}
+            </td>
+
+            <td>
+              <span
+                class="status-pill ${statusDisplay.className}"
+              >
+                ${statusDisplay.text}
+              </span>
+            </td>
+
+            <td class="money">
+              ${rupiah(
+                NOMINAL_KAS
+              )}
+            </td>
+
+            <td
+              class="money ${
+                denda > 0
+                  ? "denda-red"
+                  : ""
+              }"
+            >
+              ${dendaText}
+            </td>
+
+            <td class="money">
+              ${totalRowText}
+            </td>
+
+          </tr>
+
+        `;
+
+      }
+
+
+      /* =========================
+         STATUS UTAMA
+         ========================= */
+
+      const terlambat =
+        jumlahTunggak > 0;
+
+
+      const overallStatus =
+        terlambat
+          ? "TERLAMBAT"
+          : "LUNAS";
+
+
+      const overallClass =
+        terlambat
+          ? "late"
+          : "safe";
+
+
+      /* =========================
+         PROFIL
+         ========================= */
+
+      const initials =
+        getInitials(
+          nama
+        );
+
+
+      /* =========================
+         OUTPUT
+         ========================= */
+
+      let html = `
+
+        <!-- PROFILE -->
+
+        <div class="profile-card">
+
+          <div class="profile-top">
+
+            <div class="profile-left">
+
+              <div class="avatar">
+                ${initials}
+              </div>
+
+              <div class="profile-info">
+
+                <h2>
+                  ${nama}
+                </h2>
+
+                <p class="divisi-name">
+                  ${divisi}
+                </p>
+
+                <span class="active-badge">
+                  Anggota Aktif
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="status-area">
+
+              <div
+                class="status-badge ${overallClass}"
+              >
+                ${overallStatus}
+              </div>
+
+              <div class="status-label">
+                Status Pembayaran
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- SUMMARY -->
+
+          <div class="summary">
+
+            <div class="summary-box">
+
+              <div class="summary-head">
+
+                <div class="summary-icon">
+                  ◇
+                </div>
+
+                Total Denda
+
+              </div>
+
+              <div class="summary-value">
+                ${rupiah(
+                  totalDenda
+                )}
+              </div>
+
+            </div>
+
+
+            <div class="summary-box">
+
+              <div class="summary-head">
+
+                <div class="summary-icon">
+                  ▤
+                </div>
+
+                Total Tunggakan
+
+              </div>
+
+              <div class="summary-value">
+                ${rupiah(
+                  totalTunggakan
+                )}
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- HISTORY -->
+
+        <div class="history-card">
+
+          <div class="history-header">
+
+            <h3>
+              Riwayat Periode Kas
+            </h3>
+
+            <div class="period-info">
+              1 Periode = 2 Minggu
+              &nbsp;|&nbsp;
+              Rp${DENDA_PER_HARI.toLocaleString("id-ID")}/hari
+            </div>
+
+          </div>
+
+
+          <div class="table-wrapper">
+
+            <table class="history-table">
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Periode
+                  </th>
+
+                  <th>
+                    Tanggal
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                  <th>
+                    Nominal Wajib
+                  </th>
+
+                  <th>
+                    Denda
+                  </th>
+
+                  <th>
+                    Total Pembayaran
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                ${tableRows}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+
+          <!-- RECAP -->
+
+          <div class="recap">
+
+            <div class="recap-title">
+
+              <div class="recap-icon">
+                ▥
+              </div>
+
+              Rekapitulasi
+
+            </div>
+
+
+            <div class="recap-item">
+
+              <div class="value">
+                ${rupiah(
+                  totalWajib
+                )}
+              </div>
+
+              <div class="label">
+                Total Wajib
+              </div>
+
+            </div>
+
+
+            <div class="recap-item red">
+
+              <div class="value">
+                ${rupiah(
+                  totalDenda
+                )}
+              </div>
+
+              <div class="label">
+                Total Denda
+              </div>
+
+            </div>
+
+
+            <div class="recap-item red">
+
+              <div class="value">
+                ${rupiah(
+                  totalTunggakan
+                )}
+              </div>
+
+              <div class="label">
+                Total Tunggakan
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- INFO -->
+
+          <div class="info-box">
+
+            <div class="info-icon">
+              i
+            </div>
+
+            <div class="info-text">
+
+              Denda keterlambatan dihitung
+              sebesar
+              <b>Rp${DENDA_PER_HARI.toLocaleString("id-ID")}/hari</b>
+              sejak hari pertama setelah akhir periode.
+              Denda berhenti ketika status pembayaran
+              berubah menjadi ✔️ di spreadsheet.
+
+            </div>
+
+          </div>
+
+        </div>
+
+      `;
+
+
+      outputDiv.innerHTML =
+        html;
+
+    }
+
+
+    catch (error) {
+
+      console.error(
+        "ERROR:",
+        error
+      );
+
+
+      outputDiv.innerHTML = `
+
+        <div class="error">
+
+          <b>Gagal memuat data.</b>
+
+          <br><br>
+
+          ${error.message}
+
+          <br><br>
+
+          Pastikan spreadsheet dapat
+          diakses publik.
+
+        </div>
+
+      `;
+
+    }
+
+  }
+);
+
+</script>
+
 </body>
 </html>
