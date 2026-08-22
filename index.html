@@ -10,13 +10,13 @@
 
 * {
   box-sizing: border-box;
+  font-family: "Times New Roman", Times, serif !important;
 }
 
 body {
   margin: 0;
   padding: 0;
   background: #f8f2e8;
-  font-family: Arial, Helvetica, sans-serif;
   color: #3f332b;
 }
 
@@ -36,21 +36,10 @@ body {
 .header {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
   margin-bottom: 22px;
 }
 
-.back {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #5a4638;
-  font-size: 24px;
-  flex-shrink: 0;
-}
+/* TOMBOL < DIHAPUS */
 
 .header-text h1 {
   margin: 0;
@@ -326,7 +315,8 @@ body {
   color: #d43b3b;
   font-size: 16px;
   font-weight: 700;
-  margin-left: 34px;
+  margin-left: 0;
+  text-align: left;
 }
 
 /* =========================
@@ -439,53 +429,58 @@ body {
 }
 
 /* =========================
-   RECAP
+   RECAP - SUDAH DIRAPIHKAN
    ========================= */
 
 .recap {
-  margin-top: 8px;
-  border-radius: 12px;
+  margin-top: 10px;
+  border-radius: 13px;
   background: #fff8e9;
-  padding: 13px 10px;
+  padding: 13px 12px;
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1.2fr;
+  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
 }
 
 .recap-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 7px;
+  font-size: 12px;
   font-weight: 700;
+  color: #463a32;
 }
 
 .recap-icon {
-  width: 27px;
-  height: 27px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
   background: #fff0c7;
   color: #e9a52a;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .recap-item {
   text-align: center;
+  min-width: 0;
 }
 
 .recap-item .value {
   font-size: 12px;
   font-weight: 700;
   color: #53463d;
+  white-space: nowrap;
 }
 
 .recap-item .label {
   margin-top: 3px;
   font-size: 8px;
   color: #95867a;
+  white-space: nowrap;
 }
 
 .recap-item.red .value {
@@ -575,7 +570,7 @@ body {
    MOBILE
    ========================= */
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
 
   .app {
     padding-left: 11px;
@@ -605,11 +600,49 @@ body {
     flex-direction: column;
   }
 
+  .period-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .recap {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .recap-title {
+    justify-content: center;
+  }
+
+}
+
+/* =========================
+   MOBILE KECIL
+   ========================= */
+
+@media (max-width: 350px) {
+
+  .profile-top {
+    align-items: flex-start;
+  }
+
+  .status-area {
+    margin-top: 3px;
+  }
+
+  .status-badge {
+    font-size: 9px;
+    padding: 5px 7px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
 }
 
 </style>
 </head>
-
 
 <body>
 
@@ -619,10 +652,6 @@ body {
 
   <!-- HEADER -->
   <div class="header">
-
-    <div class="back">
-      ‹
-    </div>
 
     <div class="header-text">
       <h1>Status Pembayaran Kas</h1>
@@ -737,7 +766,7 @@ const SHEET_URL =
 
 
 /* ============================================================
-   NOMINAL KAS
+   NOMINAL
    ============================================================ */
 
 const NOMINAL_KAS = 5000;
@@ -1167,11 +1196,6 @@ function hitungDenda(
   periodeText
 ) {
 
-  /*
-    Jika ✔️:
-    denda = 0
-  */
-
   if (isLunas(status)) {
     return 0;
   }
@@ -1186,21 +1210,7 @@ function hitungDenda(
   const today =
     new Date();
 
-  today.setHours(
-    0, 0, 0, 0
-  );
-
-  /*
-    Denda dimulai sehari setelah
-    akhir periode.
-
-    Contoh:
-    29/06/2026 - 12/07/2026
-
-    13/07/2026 = Rp500
-    14/07/2026 = Rp1.000
-    15/07/2026 = Rp1.500
-  */
+  today.setHours(0, 0, 0, 0);
 
   const penaltyStart =
     new Date(
@@ -1218,9 +1228,7 @@ function hitungDenda(
   if (
     today < penaltyStart
   ) {
-
     return 0;
-
   }
 
   const diffMs =
@@ -1353,10 +1361,6 @@ document.getElementById(
 
 
     try {
-
-      /* =========================
-         FETCH SPREADSHEET
-         ========================= */
 
       const response =
         await fetch(
@@ -1561,14 +1565,12 @@ document.getElementById(
 
       let totalWajib = 0;
 
-      let totalLunas = 0;
-
       let jumlahTunggak = 0;
-
-      let jumlahPeriode = 0;
 
 
       let tableRows = "";
+
+      let nomorPeriode = 0;
 
 
       for (
@@ -1596,7 +1598,7 @@ document.getElementById(
         }
 
 
-        jumlahPeriode++;
+        nomorPeriode++;
 
 
         const status =
@@ -1621,21 +1623,8 @@ document.getElementById(
           );
 
 
-        /*
-          Setiap periode wajib
-          Rp5.000
-        */
-
         totalWajib +=
           NOMINAL_KAS;
-
-
-        if (isLunas(status)) {
-
-          totalLunas +=
-            NOMINAL_KAS;
-
-        }
 
 
         if (
@@ -1652,9 +1641,9 @@ document.getElementById(
 
 
         /*
-          Tunggakan nominal:
-          kas periode yang belum lunas
-          + denda.
+          TUNGGAKAN:
+          nominal kas + denda
+          hanya untuk yang belum lunas
         */
 
         if (
@@ -1668,8 +1657,7 @@ document.getElementById(
         }
 
 
-        let dendaText =
-          "-";
+        let dendaText = "-";
 
 
         if (denda > 0) {
@@ -1681,32 +1669,21 @@ document.getElementById(
 
 
         /*
-          Total pembayaran
-          pada baris.
+          PERUBAHAN UTAMA:
 
-          Jika lunas:
-          Rp5.000
+          LUNAS:
+          Total Tunggakan = -
 
-          Jika belum:
+          BELUM LUNAS:
+          Total Tunggakan =
           Rp5.000 + denda
         */
 
-        let totalRowText =
-          "-";
+        let totalRowText = "-";
 
 
         if (
-          isLunas(status)
-        ) {
-
-          totalRowText =
-            rupiah(
-              NOMINAL_KAS
-            );
-
-        }
-        else if (
-          denda > 0
+          !isLunas(status)
         ) {
 
           totalRowText =
@@ -1723,7 +1700,7 @@ document.getElementById(
           <tr>
 
             <td>
-              ${i + 1}
+              ${nomorPeriode}
             </td>
 
             <td class="date-cell">
@@ -1843,7 +1820,7 @@ document.getElementById(
               </div>
 
               <div class="status-label">
-                Status Pembayaran
+                Status Pembayaran Saat Ini
               </div>
 
             </div>
@@ -1858,10 +1835,6 @@ document.getElementById(
             <div class="summary-box">
 
               <div class="summary-head">
-
-                <div class="summary-icon">
-                  ◇
-                </div>
 
                 Total Denda
 
@@ -1879,10 +1852,6 @@ document.getElementById(
             <div class="summary-box">
 
               <div class="summary-head">
-
-                <div class="summary-icon">
-                  ▤
-                </div>
 
                 Total Tunggakan
 
@@ -1949,7 +1918,7 @@ document.getElementById(
                   </th>
 
                   <th>
-                    Total Pembayaran
+                    Total Tunggakan
                   </th>
 
                 </tr>
@@ -1967,7 +1936,7 @@ document.getElementById(
           </div>
 
 
-          <!-- RECAP -->
+          <!-- REKAPITULASI -->
 
           <div class="recap">
 
@@ -1977,7 +1946,9 @@ document.getElementById(
                 ▥
               </div>
 
-              Rekapitulasi
+              <span>
+                Rekapitulasi
+              </span>
 
             </div>
 
@@ -2043,8 +2014,7 @@ document.getElementById(
               sebesar
               <b>Rp${DENDA_PER_HARI.toLocaleString("id-ID")}/hari</b>
               sejak hari pertama setelah akhir periode.
-              Denda berhenti ketika status pembayaran
-              berubah menjadi ✔️ di spreadsheet.
+              Denda berhenti ketika pembayaran telah dilunasi.
 
             </div>
 
